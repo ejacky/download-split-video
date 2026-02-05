@@ -1,3 +1,11 @@
+## 脚本介绍
+- convert_to_ffmpeg.py 将 m3u8 链接转成对应的 ffmpeg 下载命令
+```
+ffmpeg -user_agent 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36' -headers 'Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8' -i 'https://europe.olemovienews.com/ts4/20251031/LhjrP6xg/mp4/LhjrP6xg.mp4/index-v1-a1.m3u8' -c copy 20251031.mp4
+```
+
+- split_video_simple.py 将长视频按照拆分模板和规则拆成多个短视频
+
 ## 问题解决
 - 只通过 cv2 遍历读取帧和 template 图标，过滤 max_val 值不能很好的区分转场时间， 在前者基础上通过 PaddleOCR 读取 template 图片里的关键字符来确实是否是转场帧 
 ```
@@ -34,6 +42,5 @@
         logger("ocr initialized")  # 控制台输出确认
 ```
 
-
-## 版本
-- paddlepaddle==3.2.0 and paddleocr==3.3.0
+## 版本问题
+- paddlepaddle==3.2.0 and paddleocr==3.3.0 否则 ocr 会报错 https://github.com/PaddlePaddle/PaddleOCR/discussions/17350
